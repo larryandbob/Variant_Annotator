@@ -10,8 +10,8 @@ def check(type):
         return False
     
 def main():
-    gd = {}
-    i = 0
+    gd = []
+    kv_dict = {}
     with gz.open("example.gff3.gz","rt") as f:
         for line in f:
             if line.startswith("#"):
@@ -19,22 +19,19 @@ def main():
             data = line.split("\t")
             data[-1] = data[-1][:-1]
             if check(data[2]):
-                gd[i] = {"chrom":data[0],
+                gd.append({"chrom":data[0],
                         "type":data[2],
                         "start":int(data[3]),
                         "end":int(data[4]),
                         "strand":data[6],
-                        "attributes":"blank"}
+                        "attributes":kv_dict})
                 attributes = data[8].split(";")
-                kv_dict = {}
                 for keyval in attributes:
                     if "=" in keyval:
                         kv = keyval.split("=")
                         kv_dict[kv[0]] = kv[1]
                     else:
-                        kv_dict[kv] = True
-                gd[i]["attributes"] = kv_dict        
-                i += 1
+                        kv_dict[kv] = True       
     return gd
 
 
