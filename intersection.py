@@ -16,7 +16,7 @@ def ref(vcf, vcf_num):
     return vcf[vcf_num]["ref"]
 
 def alt(vcf, vcf_num):
-    return vcf[vcf_num]["alt"]
+    return "".join(vcf[vcf_num]["alt"])
 
 def clinsig(vcf, vcf_num):
     return vcf[vcf_num]["info"]["CLNSIG"]
