@@ -9,11 +9,11 @@ def check(type):
     else: 
         return False
     
-def main():
+def gff_main():
     gd = []
-    kv_dict = {}
     with gz.open("example.gff3.gz","rt") as f:
         for line in f:
+            kv_dict = {}
             if line.startswith("#"):
                 continue
             data = line.split("\t")
@@ -35,4 +35,5 @@ def main():
     return gd
 
 
-pprint(main(), indent=4, width=1, sort_dicts=False)
+
+#pprint(gff_main(), indent=4, width=1, sort_dicts=False)
