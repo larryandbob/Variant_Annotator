@@ -1,3 +1,4 @@
+#Inports
 import gzip as g
 from pprint import pprint
 
@@ -11,10 +12,10 @@ def info(info_list, info_dic):
         else:
             info_dic[k] = True
 
-def parser():
+def vcf_main():
     pdict = []
     #File Opening
-    with g.open("example.vcf.gz","rt") as f:
+    with g.open("overlap_test.vcf.gz","rt") as f:
         for line in f:
             line = line[:len(line)-1]
             if line.startswith("#"):
@@ -38,5 +39,5 @@ def parser():
                 info(info_list, info_dic)
     return pdict
 
-pprint(parser(), width = 1)
+
 
