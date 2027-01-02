@@ -49,10 +49,16 @@ def main(vcf, gff):
         region = None
         for gff_dic in gff:
             if gff_dic["start"] <= int(vcf_dic["pos"]) <= gff_dic["end"]:
-                if gff_dic["type"] == "gene":
-                    gene = gff_dic["attributes"]["Name"]
-                elif gff_dic["type"] == "mRNA" and "Ensembl_canonical" in gff_dic["attributes"]["tag"]:
-                    transcript = gff[gff.index(gff_dic)]["attributes"]["ID"]
+                try:
+                    if gff_dic["type"] == "gene":
+                        try:
+                            gene = gff_dic["attributes"]["Name"]
+                        except KeyError:
+                            gene = "Unknown"
+                    elif gff_dic["type"] == "mRNA" and "Ensembl_canonical" in gff_dic["attributes"]["tag"]:
+                        transcript = gff[gff.index(gff_dic)]["attributes"]["ID"]
+                except KeyError:
+                    pass
         for gffs in gff:
             if (gffs["type"] == "CDS" or 
                 gffs["type"] =="five_prime_UTR" or 
